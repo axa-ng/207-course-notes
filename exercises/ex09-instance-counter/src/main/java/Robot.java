@@ -38,8 +38,7 @@ public class Robot {
    * @return the shared Robot count
    */
   public static int getCount() {
-    // TODO
-    return 0;
+    return count;
   }
 
   /**
@@ -48,8 +47,7 @@ public class Robot {
    * @return this Robot's id
    */
   public int getId() {
-    // TODO
-    return 0;
+    return id;
   }
 
   /**
@@ -58,7 +56,6 @@ public class Robot {
    * @return this Robot's name
    */
   public String getName() {
-    // TODO
-    return null;
+    return name;
   }
 }
