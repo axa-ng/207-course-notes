@@ -52,8 +52,9 @@ public class MyHashing {
    * @return (previous seed + value) % MODULO
    */
   public int hash(char value) {
-    // TODO
-    return 0;
+    int previous = seed;
+    seed = value;
+    return (previous + value) % MODULO;
   }
 
   /**
