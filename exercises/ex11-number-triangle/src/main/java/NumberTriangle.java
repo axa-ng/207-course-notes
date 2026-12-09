@@ -2,6 +2,8 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Exercise (Chapter: APIs, JSON, and Files) — reading data from a file into objects.
@@ -169,9 +171,8 @@ public class NumberTriangle {
     // of the "APIs, JSON, and Files" chapter.
     BufferedReader br = Files.newBufferedReader(Path.of(fname));
 
-    // TODO: define any variables that you want to use to keep track of things
-    //       between iterations of the loop below (for example, the row of
-    //       NumberTriangle objects that you built on the previous iteration).
+    // The nodes of the row above the one currently being read.
+    List<NumberTriangle> previousRow = new ArrayList<>();
 
     // We need to return the top of the NumberTriangle, so here is a variable for it.
     NumberTriangle top = null;
@@ -179,14 +180,22 @@ public class NumberTriangle {
     String line = br.readLine();
     while (line != null) {
 
-      // Remove this line when you are done; it is here so that the starter code
-      // prints the contents of the file when you run it.
-      System.out.println(line);
+      List<NumberTriangle> currentRow = new ArrayList<>();
+      for (String number : line.trim().split(" +")) {
+        currentRow.add(new NumberTriangle(Integer.parseInt(number)));
+      }
 
-      // TODO: process the line. Splitting it on spaces gives you the numbers in
-      //       this row; make a NumberTriangle for each one, then wire this row up
-      //       as the children of the previous row. Remember the aliasing: the
-      //       right child of one node is the left child of the next node over.
+      if (top == null) {
+        top = currentRow.get(0);
+      }
+
+      // Neighbouring parents share a child: node i + 1 of this row is both the
+      // right child of parent i and the left child of parent i + 1.
+      for (int i = 0; i < previousRow.size(); i++) {
+        previousRow.get(i).setLeft(currentRow.get(i));
+        previousRow.get(i).setRight(currentRow.get(i + 1));
+      }
+      previousRow = currentRow;
 
       // read the next line
       line = br.readLine();
