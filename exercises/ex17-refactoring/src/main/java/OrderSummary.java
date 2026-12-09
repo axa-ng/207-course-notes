@@ -60,22 +60,9 @@ public class OrderSummary {
    * @return the formatted summary, with lines separated by {@code \n}
    */
   public static String summarize(String customer, String[] itemNames, double[] itemPrices) {
-    double subtotal = 0.0;
-    for (double price : itemPrices) {
-      subtotal += price;
-    }
-
-    int premiumCount = 0;
-    for (double price : itemPrices) {
-      if (price >= PREMIUM_PRICE_THRESHOLD) {
-        premiumCount++;
-      }
-    }
-
-    double discount = 0.0;
-    if (subtotal > DISCOUNT_THRESHOLD) {
-      discount = subtotal * DISCOUNT_RATE;
-    }
+    double subtotal = calculateSubtotal(itemPrices);
+    int premiumCount = countPremiumItems(itemPrices);
+    double discount = calculateDiscount(subtotal);
     double taxable = subtotal - discount;
     double tax = taxable * TAX_RATE;
     double total = taxable + tax;
@@ -96,5 +83,30 @@ public class OrderSummary {
     report.append(String.format(Locale.US, "Tax: $%.2f\n", tax));
     report.append(String.format(Locale.US, "Total: $%.2f", total));
     return report.toString();
+  }
+
+  private static double calculateSubtotal(double[] itemPrices) {
+    double subtotal = 0.0;
+    for (double price : itemPrices) {
+      subtotal += price;
+    }
+    return subtotal;
+  }
+
+  private static int countPremiumItems(double[] itemPrices) {
+    int premiumCount = 0;
+    for (double price : itemPrices) {
+      if (price >= PREMIUM_PRICE_THRESHOLD) {
+        premiumCount++;
+      }
+    }
+    return premiumCount;
+  }
+
+  private static double calculateDiscount(double subtotal) {
+    if (subtotal > DISCOUNT_THRESHOLD) {
+      return subtotal * DISCOUNT_RATE;
+    }
+    return 0.0;
   }
 }
