@@ -38,8 +38,9 @@ public class MyHashing {
    * @return the seed value from before this call
    */
   public int hash(int value) {
-    // TODO
-    return 0;
+    int previous = seed;
+    seed = value;
+    return previous;
   }
 
   /**
